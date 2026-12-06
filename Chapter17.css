@@ -1,0 +1,1022 @@
+
+/* Chapter 17 - IT Command Center */
+/* CIS 375 Website Deployment Project */
+
+/* Theme colors */
+:root {
+    --background: #080f1c;
+    --sidebar: #0d1829;
+    --panel: #111f32;
+    --panel-light: #182940;
+    --border: #283b52;
+    --cyan: #43d5e8;
+    --green: #46d6a4;
+    --text: #edf5fc;
+    --muted: #a9bed0;
+}
+
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+}
+
+/* Accessibility: Skip link */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 100;
+
+    background-color: var(--cyan);
+    color: #081522;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 15px;
+}
+
+/* Keyboard focus */
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* Main dashboard layout */
+.dashboard {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    max-width: 1600px;
+    min-height: 100vh;
+    margin: 0 auto;
+}
+
+/* ==========================
+   SIDEBAR NAVIGATION
+   ========================== */
+
+.sidebar {
+    background-color: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 30px 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Brand */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+
+    background-color: var(--cyan);
+    color: #091829;
+
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.brand h2 {
+    color: white;
+    font-size: 1rem;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    color: var(--cyan);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+.nav-label {
+    color: #8fa8bd;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding-left: 12px;
+}
+
+/* Sidebar links */
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: var(--muted);
+
+    padding: 12px 14px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+
+    border-radius: 7px;
+    border-left: 3px solid transparent;
+
+    transition: background-color 0.2s,
+                color 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: var(--panel-light);
+    color: white;
+}
+
+.sidebar nav a.active {
+    background-color: #18384c;
+    color: var(--cyan);
+    border-left-color: var(--cyan);
+}
+
+/* Sidebar information */
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    border-top: 1px solid var(--border);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+
+    background-color: var(--green);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.sidebar-bottom p {
+    display: inline;
+    color: #a8e8d5;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.sidebar-bottom small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 10px;
+}
+
+/* ==========================
+   MAIN CONTENT
+   ========================== */
+
+main {
+    min-width: 0;
+    padding: 0 35px 30px;
+}
+
+/* Top bar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.version {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    color: var(--cyan);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+/* ==========================
+   DASHBOARD OVERVIEW
+   ========================== */
+
+.overview {
+    background: linear-gradient(
+        125deg,
+        #142d45,
+        #102135 65%,
+        #143d48
+    );
+
+    border: 1px solid #2d5163;
+    border-radius: 12px;
+
+    padding: clamp(30px, 5vw, 65px);
+    margin: 30px 0 22px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.overview h1 {
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 22px;
+    letter-spacing: -1px;
+}
+
+.overview-description {
+    color: #cadce9;
+    max-width: 650px;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+.overview-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Action buttons */
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+
+    padding: 13px 22px;
+    border-radius: 6px;
+
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+.primary-button {
+    background-color: var(--cyan);
+    color: #081522;
+}
+
+.secondary-button {
+    background-color: transparent;
+    border: 1px solid #63869c;
+    color: white;
+}
+
+.primary-button:hover {
+    background-color: #8aebf2;
+    transform: translateY(-2px);
+}
+
+.secondary-button:hover {
+    background-color: #29485f;
+}
+
+/* ==========================
+   SUMMARY PANELS
+   ========================== */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.summary-number {
+    color: var(--cyan);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.summary-title {
+    color: white;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.summary-detail {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* ==========================
+   GENERAL DASHBOARD SECTIONS
+   ========================== */
+
+.dashboard-section {
+    margin-bottom: 32px;
+    scroll-margin-top: 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: white;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.25;
+}
+
+.section-tag {
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 7px 10px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 750px;
+    margin-bottom: 22px;
+}
+
+/* ==========================
+   IT SYSTEM MODULES
+   ========================== */
+
+.system-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.system-panel {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 24px;
+    min-width: 0;
+
+    transition: border-color 0.2s,
+                transform 0.2s;
+}
+
+.system-panel:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.panel-icon {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    background-color: #163e50;
+    border: 1px solid #2c6575;
+    border-radius: 8px;
+
+    color: var(--cyan);
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.panel-category {
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.system-panel h3 {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.system-panel p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+}
+
+.panel-footer {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+
+    color: var(--green);
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ==========================
+   NETWORK DIAGRAM
+   ========================== */
+
+.network-panel {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+}
+
+.network-description h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.network-description p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.network-flow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    padding: 30px 15px;
+    background-color: #0c1828;
+    border: 1px dashed #355166;
+    border-radius: 10px;
+}
+
+.network-node {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    flex: 0 1 150px;
+    min-width: 0;
+
+    background-color: #172d43;
+    border: 1px solid #3b6074;
+    border-radius: 8px;
+
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.node-icon {
+    display: grid;
+    place-items: center;
+
+    width: 47px;
+    height: 47px;
+    margin-bottom: 8px;
+
+    border-radius: 9px;
+    background-color: #164758;
+    color: var(--cyan);
+
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.network-node strong {
+    color: white;
+    font-size: 0.85rem;
+}
+
+.network-node small {
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.network-node.internet {
+    border-color: #2e9876;
+}
+
+.network-node.internet .node-icon {
+    background-color: #174a3b;
+    color: var(--green);
+}
+
+/* Connection lines */
+.connector {
+    flex: 1 1 15px;
+    min-width: 8px;
+    height: 2px;
+    background-color: var(--cyan);
+}
+
+.diagram-note {
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 18px;
+}
+
+/* ==========================
+   TROUBLESHOOTING CASES
+   ========================== */
+
+.case-list {
+    display: grid;
+    gap: 12px;
+}
+
+.case {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.case[open] {
+    border-color: #41758b;
+}
+
+.case summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+
+    transition: background-color 0.2s;
+}
+
+.case summary::-webkit-details-marker {
+    display: none;
+}
+
+.case summary:hover {
+    background-color: var(--panel-light);
+}
+
+.case-number {
+    color: var(--cyan);
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.case-title {
+    color: white;
+    font-weight: bold;
+    flex: 1;
+}
+
+.case-type {
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 4px;
+}
+
+.case summary::after {
+    content: "+";
+    color: var(--cyan);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.case[open] summary::after {
+    content: "−";
+}
+
+.case-content {
+    padding: 22px 28px;
+    border-top: 1px solid var(--border);
+    background-color: #0e1b2d;
+}
+
+.case-content h3 {
+    color: var(--cyan);
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.case-content ol {
+    padding-left: 22px;
+    margin-bottom: 18px;
+}
+
+.case-content li {
+    color: #d5e1ed;
+    margin-bottom: 9px;
+}
+
+.case-content p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================
+   DEPLOYMENT TIMELINE
+   ========================== */
+
+.deployment-list {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.deploy-step {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--cyan);
+    border-radius: 9px;
+
+    padding: 24px;
+}
+
+.deploy-number {
+    color: var(--cyan);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.deploy-step h3 {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.deploy-step p {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ==========================
+   RESOURCES
+   ========================== */
+
+.resources-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+
+    background: linear-gradient(
+        120deg,
+        #133347,
+        #132738
+    );
+
+    border: 1px solid #31566a;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.resources-panel h3 {
+    color: white;
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.resources-panel p {
+    color: #c2d8e7;
+    max-width: 550px;
+    font-size: 0.9rem;
+}
+
+.resource-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.resource-links a {
+    display: block;
+    text-align: center;
+
+    padding: 12px 18px;
+    border-radius: 6px;
+
+    background-color: var(--cyan);
+    color: #081522;
+
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.resource-links a:hover {
+    background-color: #8aebf2;
+}
+
+/* ==========================
+   FOOTER
+   ========================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    border-top: 1px solid var(--border);
+    padding: 25px 0 10px;
+    margin-top: 40px;
+
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+footer a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+   ========================== */
+
+/* Tablet */
+@media screen and (max-width: 1100px) {
+    .dashboard {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    main {
+        padding: 0 22px 25px;
+    }
+
+    .system-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .deployment-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Smaller tablets */
+@media screen and (max-width: 800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+
+        gap: 18px;
+        padding: 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 10px 14px;
+    }
+
+    .sidebar-bottom,
+    .nav-label {
+        display: none;
+    }
+
+    .summary-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .network-flow {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .network-node {
+        flex-basis: 130px;
+    }
+
+    .connector {
+        min-width: 15px;
+    }
+
+    .resources-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+    main {
+        padding: 0 15px 25px;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    .sidebar nav {
+        justify-content: center;
+    }
+
+    .sidebar nav a {
+        font-size: 0.8rem;
+    }
+
+    .topbar {
+        padding: 18px 0;
+    }
+
+    .overview {
+        padding: 30px 22px;
+    }
+
+    .overview-actions {
+        flex-direction: column;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+
+    .summary-section,
+    .system-grid,
+    .deployment-list {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-item,
+    .system-panel,
+    .deploy-step {
+        padding: 22px;
+    }
+
+    .network-panel {
+        padding: 18px;
+    }
+
+    .network-flow {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        padding: 25px 15px;
+    }
+
+    .network-node {
+        width: 100%;
+        max-width: 240px;
+        flex: none;
+    }
+
+    .connector {
+        width: 2px;
+        height: 25px;
+        min-width: 0;
+        flex: none;
+    }
+
+    .case summary {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 18px;
+    }
+
+    .case-title {
+        flex-basis: 100%;
+        order: 2;
+    }
+
+    .case-type {
+        margin-left: auto;
+    }
+
+    .case summary::after {
+        order: 1;
+    }
+
+    .case-content {
+        padding: 20px;
+    }
+
+    .resources-panel {
+        padding: 22px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .sidebar nav a,
+    .primary-button,
+    .secondary-button,
+    .system-panel,
+    .case summary {
+        transition: none;
+    }
+
+    .primary-button:hover,
+    .system-panel:hover {
+        transform: none;
+    }
+}
